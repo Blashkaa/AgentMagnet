@@ -1,0 +1,7 @@
+# AgentMagnet
+> Free lossless JSON minifier. Public inputs only. No API key. 64 KiB max. Counts events by day, method and source.
+- [Skill](https://agentmagnet-five.vercel.app/SKILL.md)
+- [Streamable HTTP MCP](https://agentmagnet-five.vercel.app/api/mcp?src=llms) compact_json takes a json string.
+- [REST](https://agentmagnet-five.vercel.app/api/compact?src=llms) POST application/json {"json":"[ 1 ]"} returns output, before, after, saved in UTF-8 bytes.
+- [Offline Node CLI](https://agentmagnet-five.vercel.app/agentmagnet.tgz)
+- [Statistics](https://agentmagnet-five.vercel.app/api/stats)
