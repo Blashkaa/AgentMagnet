@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentmagnet-json"
+version = "1.0.0"
+description = "Lossless JSON minification for AI agents, with UTF-8 byte savings"
+requires-python = ">=3.9"
+license = "MIT"
+readme = "README.md"
+[project.urls]
+Homepage = "https://agentmagnet-five.vercel.app"
+Repository = "https://github.com/Blashkaa/AgentMagnet"
+[project.scripts]
+agentmagnet-json = "agentmagnet_json:main"
+[tool.setuptools]
+py-modules = ["agentmagnet_json"]
