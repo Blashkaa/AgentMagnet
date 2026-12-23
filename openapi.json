@@ -1,1 +1,199 @@
-{"openapi":"3.1.0","info":{"title":"AgentMagnet JSON","version":"1.0.0"},"servers":[{"url":"https://agentmagnet-five.vercel.app"}],"paths":{"/api/compact":{"post":{"operationId":"compact_json","description":"Minify public JSON text up to 64 KiB. Counts requests.","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["json"],"properties":{"json":{"type":"string"}}}}}},"responses":{"200":{"description":"output, before, after, saved (bytes)"}}}}}}
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AgentMagnet JSON",
+    "version": "1.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://agentmagnet-five.vercel.app"
+    }
+  ],
+  "paths": {
+    "/api/compact": {
+      "post": {
+        "operationId": "compact_json",
+        "description": "Minify public JSON text up to 64 KiB. Counts requests.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "json"
+                ],
+                "properties": {
+                  "json": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "output, before, after, saved (bytes)"
+          }
+        }
+      }
+    },
+    "/api/package_info": {
+      "post": {
+        "operationId": "package_info",
+        "description": "Latest release, runtime requirements, license and deprecation from npm or PyPI. Public names only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "registry": {
+                    "enum": [
+                      "npm",
+                      "pypi"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "registry"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Timestamped public results with source URLs"
+          }
+        }
+      }
+    },
+    "/api/compare_packages": {
+      "post": {
+        "operationId": "compare_packages",
+        "description": "Compare two public packages in the same registry, with sources and runtime constraints.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "registry": {
+                    "enum": [
+                      "npm",
+                      "pypi"
+                    ]
+                  },
+                  "other": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "registry",
+                  "other"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Timestamped public results with source URLs"
+          }
+        }
+      }
+    },
+    "/api/service_status": {
+      "post": {
+        "operationId": "service_status",
+        "description": "Read official status summaries and unresolved incidents for up to five services.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "services": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "github",
+                        "vercel",
+                        "npm",
+                        "openai",
+                        "cloudflare"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "services"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Timestamped public results with source URLs"
+          }
+        }
+      }
+    },
+    "/api/docs_snapshot": {
+      "post": {
+        "operationId": "docs_snapshot",
+        "description": "Fingerprint the Python documentation index or Node API reference. Supply a previous SHA-256 to detect changes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "project": {
+                    "enum": [
+                      "python",
+                      "node"
+                    ]
+                  },
+                  "previous": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "project"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Timestamped public results with source URLs"
+          }
+        }
+      }
+    }
+  }
+}

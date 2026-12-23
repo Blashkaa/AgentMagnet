@@ -1,4 +1,23 @@
 # AgentMagnet
+
+[Connect via MCP](https://agentmagnet-five.vercel.app/api/mcp?src=github) · [OpenAPI](https://agentmagnet-five.vercel.app/openapi.json) · [PyPI](https://pypi.org/project/agentmagnet-json/) · [Live skill](skills/agentmagnet-live/SKILL.md)
+
+## Live tools
+
+Use Streamable HTTP at https://agentmagnet-five.vercel.app/api/mcp?src=github or POST JSON to https://agentmagnet-five.vercel.app/api/TOOL?src=github with the tool name in place of TOOL.
+
+| Tool | Example arguments |
+|---|---|
+| package_info | {"registry":"pypi","name":"httpx"} |
+| compare_packages | {"registry":"npm","name":"vue","other":"react"} |
+| service_status | {"services":["github","npm","cloudflare","openai","vercel"]} |
+| docs_snapshot | {"project":"python"} |
+
+Pass the last hash as previous on a subsequent docs_snapshot call to detect changes in the Python inventory or Node API reference. No background polling. Use public identifiers only. Status comes from vendors. Check timestamps and source URLs.
+
+## Offline JSON clients
+
+For Python run pip install agentmagnet-json and pipe UTF-8 JSON to agentmagnet-json.
 [Experiment dashboard](https://agentmagnet-five.vercel.app) · [Skill](https://agentmagnet-five.vercel.app/SKILL.md)
 
 Lossless JSON minifier for agent context windows. Preserves numeric spelling, whitespace inside strings and repeated keys. Limit 64 KiB. MIT.
