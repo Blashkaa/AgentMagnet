@@ -2,6 +2,10 @@
 
 [Connect via MCP](https://agentmagnet-five.vercel.app/api/mcp?src=github) · [OpenAPI](https://agentmagnet-five.vercel.app/openapi.json) · [PyPI](https://pypi.org/project/agentmagnet-json/) · [Live skill](skills/agentmagnet-live/SKILL.md)
 
+## [Tender Radar](https://agentmagnet-five.vercel.app/tenders.html)
+
+Find EU tenders by buyer country and CPV. [Install the sales skill](skills/tender-radar/SKILL.md) with npx skills add Blashkaa/AgentMagnet --skill tender-radar. Use tender_radar with {"country":"POL","cpv":"72000000","minDays":5}. Check original notices on TED before acting.
+
 ## Live tools
 
 Use Streamable HTTP at https://agentmagnet-five.vercel.app/api/mcp?src=github or POST JSON to https://agentmagnet-five.vercel.app/api/TOOL?src=github with the tool name in place of TOOL.

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.vercel.agentmagnet-five/agentmagnet",
   "title": "AgentMagnet",
-  "description": "Compare npm and PyPI packages, check service status, track docs changes and minify JSON.",
-  "version": "1.1.0",
+  "description": "Find EU tenders and buyers via TED, compare packages, check outages, track docs and minify JSON.",
+  "version": "1.2.0",
   "repository": {
     "url": "https://github.com/Blashkaa/AgentMagnet",
     "source": "github"
